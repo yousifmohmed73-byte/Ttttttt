@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسابات فري فاير | ALOSTORA STORE</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#090b18;
+  color:white;
+}
+header{
+  padding:25px 15px;
+  text-align:center;
+  background:linear-gradient(135deg,#17113b,#102c46);
+  border-bottom:2px solid #00d9ff;
+}
+header h1{color:#00d9ff;margin:8px 0}
+header p{color:#c5c8df}
+.container{padding:20px;max-width:850px;margin:auto}
+.back{
+  display:inline-block;
+  color:#00d9ff;
+  text-decoration:none;
+  margin-bottom:20px;
+}
+.card{
+  background:#15182b;
+  border:1px solid #303653;
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.card h2{color:#00d9ff}
+.card p{color:#c5c8df;line-height:1.8}
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  margin:8px 0 15px;
+  border-radius:10px;
+  border:1px solid #424969;
+  background:#0b1020;
+  color:white;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#087cf0,#00d9ff);
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.note{
+  color:#ffce70;
+  font-size:14px;
+  line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 ALOSTORA STORE</h1>
+  <p>قسم حسابات فري فاير</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="accounts.html">← الرجوع لقسم الحسابات</a>
+
+<div class="card">
+  <h2>🎮 حسابات Free Fire</h2>
+  <p>
+    بتدور على حساب فري فاير؟
+    ابعتلنا مواصفات الحساب اللي محتاجه،
+    وهنرد عليك بالتفاصيل والأسعار المتاحة.
+  </p>
+  <p class="note">
+    ملحوظة: الأسعار والحسابات المتاحة يتم تأكيدها مع المتجر قبل الشراء.
+  </p>
+</div>
+
+<div class="card">
+  <h2>اطلب حسابك الآن</h2>
+
+  <form id="orderForm">
+
+    <label>اسمك</label>
+    <input id="name" placeholder="اكتب اسمك" required>
+
+    <label>الميزانية المتاحة</label>
+    <input id="budget" placeholder="مثال: 500 جنيه" required>
+
+    <label>مواصفات الحساب المطلوب</label>
+    <textarea id="details" rows="4"
+    placeholder="اكتب مواصفات الحساب اللي محتاجه..." required></textarea>
+
+    <label>رقم التواصل (اختياري)</label>
+    <input id="phone" placeholder="رقم هاتفك">
+
+    <button type="submit">إرسال الطلب عبر واتساب</button>
+
+  </form>
+</div>
+
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const name=document.getElementById("name").value;
+  const budget=document.getElementById("budget").value;
+  const details=document.getElementById("details").value;
+  const phone=document.getElementById("phone").value;
+
+  const message=
+`طلب حساب فري فاير جديد 🔥
+الاسم: ${name}
+الميزانية: ${budget}
+المواصفات: ${details}
+رقم التواصل: ${phone}`;
+
+  window.open("https://wa.me/201035649512?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+
+</body>
+</html>
