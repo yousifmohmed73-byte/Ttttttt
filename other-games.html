@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب أخرى - ALOSTORA STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d1d;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:linear-gradient(135deg,#17134a,#102d58);border-bottom:2px solid #a66cff}
+h1{color:#c9a5ff}
+main{max-width:600px;margin:auto;padding:20px 12px}
+.card{background:#191f3d;border:1px solid #51418b;border-radius:17px;padding:20px}
+label{display:block;margin:16px 0 8px}
+input,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid #65549b;background:#0d142b;color:white;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+button{width:100%;padding:15px;margin-top:20px;border:0;border-radius:12px;background:linear-gradient(90deg,#773de0,#168fce);color:white;font-size:17px;font-weight:bold}
+.back{display:block;text-align:center;color:#c9a5ff;margin:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🕹️ ألعاب أخرى</h1>
+<p>ALOSTORA STORE</p>
+</header>
+<main>
+<div class="card">
+<h2>اطلب شحن لعبتك</h2>
+
+<label>اسم اللعبة</label>
+<input id="game" placeholder="اكتب اسم اللعبة">
+
+<label>أيدي اللاعب</label>
+<input id="player" placeholder="اكتب ID اللاعب">
+
+<label>الكمية المطلوبة</label>
+<input id="quantity" placeholder="اكتب الكمية">
+
+<label>تفاصيل إضافية</label>
+<textarea id="details" placeholder="اكتب أي تفاصيل إضافية"></textarea>
+
+<button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+</div>
+<a class="back" href="games.html">← العودة للألعاب</a>
+</main>
+
+<script>
+function sendOrder(){
+const game=document.getElementById('game').value.trim();
+const player=document.getElementById('player').value.trim();
+const quantity=document.getElementById('quantity').value.trim();
+const details=document.getElementById('details').value.trim();
+
+if(!game||!player||!quantity){
+alert('من فضلك أكمل اسم اللعبة والأيدي والكمية');
+return;
+}
+
+const msg=`طلب شحن لعبة
+اسم اللعبة: ${game}
+ID اللاعب: ${player}
+الكمية: ${quantity}
+تفاصيل: ${details}`;
+
+window.open('https://wa.me/201035649512?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
