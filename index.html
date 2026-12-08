@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALOSTORA STORE</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#090d1d;
+      color:white;
+    }
+    header{
+      padding:25px 15px;
+      text-align:center;
+      background:linear-gradient(135deg,#17134a,#102d58);
+      border-bottom:2px solid #a66cff;
+    }
+    header h1{font-size:27px;color:#c9a5ff;margin:5px}
+    header p{color:#b9c5e4}
+    .welcome{text-align:center;padding:25px 12px}
+    .welcome h2{font-size:23px}
+    .welcome p{color:#aebbd8}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:13px;
+      padding:12px;
+      max-width:650px;
+      margin:auto;
+    }
+    .card{
+      background:linear-gradient(145deg,#191f3d,#11172b);
+      border:1px solid #51418b;
+      border-radius:17px;
+      padding:23px 8px;
+      text-align:center;
+      min-height:135px;
+      text-decoration:none;
+      color:white;
+      transition:.2s;
+    }
+    .card:active{transform:scale(.96)}
+    .emoji{font-size:32px}
+    .card h3{font-size:17px;margin:12px 0 5px}
+    .card p{font-size:12px;color:#aebbd8;margin:0}
+    .contact{
+      display:block;
+      margin:22px 15px;
+      padding:16px;
+      text-align:center;
+      background:#168c55;
+      color:white;
+      text-decoration:none;
+      border-radius:13px;
+      font-weight:bold;
+    }
+    footer{text-align:center;padding:20px;color:#8995b5;font-size:12px}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>♛ ALOSTORA STORE ♛</h1>
+  <p>متجرك المميز لشحن الألعاب والخدمات الرقمية</p>
+</header>
+
+<section class="welcome">
+  <h2>أهلاً بك في الأسطورة ستور</h2>
+  <p>اختار القسم اللي أنت عايزه</p>
+</section>
+
+<div class="grid">
+  <a class="card" href="games.html">
+    <div class="emoji">🎮</div>
+    <h3>شحن الألعاب</h3>
+    <p>جميع الألعاب والشحن</p>
+  </a>
+
+  <a class="card" href="accounts.html">
+    <div class="emoji">👑</div>
+    <h3>الحسابات</h3>
+    <p>حسابات ألعاب متنوعة</p>
+  </a>
+
+  <a class="card" href="offers.html">
+    <div class="emoji">🔥</div>
+    <h3>العروض</h3>
+    <p>اكتشف أحدث العروض</p>
+  </a>
+
+  <a class="card" href="services.html">
+    <div class="emoji">💻</div>
+    <h3>خدماتنا</h3>
+    <p>إنشاء مواقع وتطبيقات</p>
+  </a>
+</div>
+
+<a class="contact"
+   href="https://wa.me/201035649512">
+   تواصل معنا عبر واتساب
+</a>
+
+<footer>
+  ALOSTORA STORE © 2026
+</footer>
+
+</body>
+</html>
