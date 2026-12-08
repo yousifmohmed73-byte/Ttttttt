@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسابات Google Play | ALOSTORA STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#090b18;color:white}
+header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#25133e,#123b52);border-bottom:2px solid #00d9ff}
+header h1{color:#00d9ff}
+.container{max-width:850px;margin:auto;padding:20px}
+.back{display:inline-block;color:#00d9ff;text-decoration:none;margin-bottom:20px}
+.card{background:#15182b;border:1px solid #303653;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{color:#00d9ff}
+p{color:#c5c8df;line-height:1.8}
+label{display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #424969;background:#0b1020;color:white;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#087cf0,#00d9ff);color:white;font-size:17px;font-weight:bold}
+.note{color:#ffce70;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇺🇸 ALOSTORA STORE</h1>
+<p>حسابات Google Play الأمريكية</p>
+</header>
+
+<div class="container">
+<a class="back" href="accounts.html">← الرجوع لقسم الحسابات</a>
+
+<div class="card">
+<h2>🇺🇸 حسابات جوجل بلاي الأمريكية</h2>
+<p>اطلب حساب Google Play أمريكي بالمواصفات اللي تناسبك، وتواصل مع المتجر لمعرفة المتاح والأسعار.</p>
+<p class="note">يتم تأكيد التوافر والسعر قبل إتمام الطلب.</p>
+</div>
+
+<div class="card">
+<h2>اطلب حسابك</h2>
+
+<form id="orderForm">
+<label>اسمك</label>
+<input id="name" placeholder="اكتب اسمك" required>
+
+<label>نوع الحساب</label>
+<select id="type">
+<option>حساب أمريكي فارغ</option>
+<option>حساب أمريكي بنقاط</option>
+<option>حساب أمريكي بدولار</option>
+<option>حساب بمواصفات خاصة</option>
+</select>
+
+<label>الكمية المطلوبة</label>
+<input id="quantity" type="number" min="1" placeholder="عدد الحسابات" required>
+
+<label>تفاصيل إضافية</label>
+<textarea id="details" rows="4" placeholder="اكتب أي تفاصيل إضافية"></textarea>
+
+<label>رقم التواصل (اختياري)</label>
+<input id="phone" placeholder="رقم هاتفك">
+
+<button type="submit">إرسال الطلب عبر واتساب</button>
+</form>
+</div>
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value;
+const type=document.getElementById("type").value;
+const quantity=document.getElementById("quantity").value;
+const details=document.getElementById("details").value;
+const phone=document.getElementById("phone").value;
+
+const message=`طلب حسابات Google Play 🇺🇸
+الاسم: ${name}
+نوع الحساب: ${type}
+الكمية: ${quantity}
+التفاصيل: ${details}
+رقم التواصل: ${phone}`;
+
+window.open("https://wa.me/201035649512?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+
+</body>
+</html>
