@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسابات نقاط التشغيل | ALOSTORA STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#090b18;color:white}
+header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#27113e,#123b52);border-bottom:2px solid #d49cff}
+header h1{color:#d49cff}
+.container{max-width:850px;margin:auto;padding:20px}
+.back{display:inline-block;color:#d49cff;text-decoration:none;margin-bottom:20px}
+.card{background:#15182b;border:1px solid #303653;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{color:#d49cff}
+p{color:#c5c8df;line-height:1.8}
+label{display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #424969;background:#0b1020;color:white;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#8146d9,#d49cff);color:white;font-size:17px;font-weight:bold}
+.note{color:#ffce70;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⭐ ALOSTORA STORE</h1>
+<p>قسم حسابات نقاط التشغيل</p>
+</header>
+
+<div class="container">
+<a class="back" href="accounts.html">← الرجوع لقسم الحسابات</a>
+
+<div class="card">
+<h2>⭐ حسابات نقاط التشغيل</h2>
+<p>اطلب حساب نقاط التشغيل بالمواصفات والعدد اللي تحتاجه، وتواصل مع المتجر لمعرفة المتاح والسعر.</p>
+<p class="note">السعر والتوافر يتم تأكيدهما قبل إتمام الطلب.</p>
+</div>
+
+<div class="card">
+<h2>اطلب حساباتك</h2>
+
+<form id="orderForm">
+<label>اسمك</label>
+<input id="name" placeholder="اكتب اسمك" required>
+
+<label>نوع الحساب</label>
+<select id="type">
+<option>حساب برونزي</option>
+<option>حساب فضي</option>
+<option>حساب ذهبي</option>
+<option>حساب بمواصفات خاصة</option>
+</select>
+
+<label>عدد النقاط المطلوبة</label>
+<input id="points" type="number" min="0" placeholder="مثال: 50">
+
+<label>الكمية المطلوبة</label>
+<input id="quantity" type="number" min="1" placeholder="عدد الحسابات" required>
+
+<label>تفاصيل إضافية</label>
+<textarea id="details" rows="4" placeholder="اكتب أي تفاصيل إضافية"></textarea>
+
+<button type="submit">إرسال الطلب عبر واتساب</button>
+</form>
+</div>
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value;
+const type=document.getElementById("type").value;
+const points=document.getElementById("points").value;
+const quantity=document.getElementById("quantity").value;
+const details=document.getElementById("details").value;
+
+const message=`طلب حسابات نقاط تشغيل ⭐
+الاسم: ${name}
+نوع الحساب: ${type}
+عدد النقاط: ${points}
+الكمية: ${quantity}
+التفاصيل: ${details}`;
+
+window.open("https://wa.me/201035649512?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+
+</body>
+</html>
