@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALOSTORA STORE - الإدارة</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#0b0b0d;color:white;
+  font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:900px;margin:35px auto}
+header{text-align:center;margin-bottom:30px}
+h1{color:#e32636;font-size:30px}
+header p{color:#aaa}
+.card{
+  background:#17171b;border:1px solid #333;
+  border-radius:16px;padding:22px;margin-bottom:20px;
+}
+h2{color:#e6b84a;margin-top:0}
+input{
+  width:100%;padding:15px;margin:9px 0;
+  border-radius:9px;border:1px solid #444;
+  background:#242429;color:white;font-size:16px;
+}
+button{
+  border:0;border-radius:9px;padding:13px 18px;
+  cursor:pointer;font-size:15px;font-weight:bold;
+  margin:5px;
+}
+.main{background:#d82032;color:white;width:100%}
+.gold{background:#d9a832;color:#111}
+.reject{background:#a92332;color:white}
+.logout{background:#333;color:white}
+.order{
+  background:#222228;border:1px solid #393940;
+  padding:16px;border-radius:12px;margin:14px 0;
+  line-height:1.9;overflow-wrap:anywhere;
+}
+.status{color:#e6b84a;font-weight:bold}
+.hidden{display:none}
+#message{color:#e6b84a;margin-top:12px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>♛ ALOSTORA STORE ♛</h1>
+  <p>لوحة تحكم الإدارة</p>
+</header>
+
+<section class="card" id="loginBox">
+  <h2>تسجيل دخول المسؤول</h2>
+  <input id="email" type="email" placeholder="البريد الإلكتروني">
+  <input id="password" type="password" placeholder="كلمة المرور">
+  <button class="main" id="loginBtn">تسجيل الدخول</button>
+  <p id="message"></p>
+</section>
+
+<section class="card hidden" id="dashboard">
+  <h2>إدارة الطلبات</h2>
+  <button class="gold" id="refreshBtn">تحديث الطلبات</button>
+  <button class="logout" id="logoutBtn">تسجيل الخروج</button>
+  <p id="dashboardMessage"></p>
+  <div id="orders"></div>
+</section>
+
+</div>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import {
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const dashboardMessage = document.getElementById("dashboardMessage");
+const ordersBox = document.getElementById("orders");
+
+let currentUser = null;
+
+async function loadOrders(){
+  if(!currentUser) return;
+
+  dashboardMessage.textContent = "جاري تحميل الطلبات...";
+  ordersBox.innerHTML = "";
+
+  try{
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch("/api/orders",{
+      headers:{Authorization:"Bearer "+token}
+    });
+
+    const data = await response.json();
+
+    if(!response.ok) throw new Error(data.error || "تعذر تحميل الطلبات");
+
+    if(!data.orders || data.orders.length === 0){
+      dashboardMessage.textContent = "لا توجد طلبات حتى الآن";
+      return;
+    }
+
+    dashboardMessage.textContent = "عدد الطلبات: "+data.orders.length;
+
+    data.orders.forEach(order=>{
+      const card = document.createElement("div");
+      card.className = "order";
+
+      const fields = [
+        ["رقم الطلب",order.id],
+        ["الاسم",order.name],
+        ["نوع الطلب",order.type],
+        ["اللعبة",order.game],
+        ["ID اللاعب",order.playerId],
+        ["الكمية",order.quantity],
+        ["المبلغ",order.amount],
+        ["التفاصيل",order.details],
+        ["الحالة",order.status]
+      ];
+
+      fields.forEach(([label,value])=>{
+        if(value !== undefined && value !== null && value !== ""){
+          const line = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = label+": ";
+          line.appendChild(strong);
+          line.appendChild(document.createTextNode(String(value)));
+          card.appendChild(line);
+        }
+      });
+
+      if(order.status === "pending"){
+        const paid = document.createElement("button");
+        paid.className = "gold";
+        paid.textContent = "تأكيد الدفع";
+
+        paid.onclick = ()=>updateOrder(order.id,"paid");
+
+        const rejected = document.createElement("button");
+        rejected.className = "reject";
+        rejected.textContent = "رفض الطلب";
+
+        rejected.onclick = ()=>updateOrder(order.id,"rejected");
+
+        card.append(paid,rejected);
+      }
+
+      ordersBox.appendChild(card);
+    });
+
+  }catch(error){
+    dashboardMessage.textContent = error.message;
+  }
+}
+
+async function updateOrder(orderId,status){
+  if(!currentUser) return;
+
+  try{
+    const token = await currentUser.getIdToken();
+
+    const response = await fetch("/api/orders",{
+      method:"PATCH",
+      headers:{
+        "Content-Type":"application/json",
+        Authorization:"Bearer "+token
+      },
+      body:JSON.stringify({orderId,status})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok) throw new Error(data.error || "تعذر تحديث الطلب");
+
+    dashboardMessage.textContent = data.message;
+    await loadOrders();
+
+  }catch(error){
+    dashboardMessage.textContent = error.message;
+  }
+}
+
+document.getElementById("loginBtn").onclick = async ()=>{
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.textContent = "جاري تسجيل الدخول...";
+
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(error){
+    message.textContent = "تعذر تسجيل الدخول. راجع البريد وكلمة المرور.";
+  }
+};
+
+document.getElementById("refreshBtn").onclick = loadOrders;
+
+document.getElementById("logoutBtn").onclick = async ()=>{
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth,async user=>{
+  currentUser = user;
+
+  if(user){
+    loginBox.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    await loadOrders();
+  }else{
+    dashboard.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+    message.textContent = "";
+  }
+});
+</script>
+</body>
+</html>
